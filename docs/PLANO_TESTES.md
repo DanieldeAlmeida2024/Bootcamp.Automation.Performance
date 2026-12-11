@@ -38,7 +38,7 @@ O workflow `.github/workflows/k6-carga-local.yml` usa Java 17, inicia WireMock l
 - `tests/test-500.js`: erro 500 proposital.
 - `tests/live.js`: 10 VUs por 5 segundos.
 
-Todos possuem critério `checks > 99%`. O fluxo de CI executa **somente `tests/live.js`**; os quatro scripts de POST/GET específicos permanecem para execução manual. Nenhum teste de backend real foi executado.
+Todos possuem critério `checks > 99%`. O CI executa uma vez cada um dos cinco scripts e guarda o resumo individual de cada cenário.
 
 ## Fora de escopo
 
@@ -54,4 +54,4 @@ Não mede capacidade real sob carga, SLA, produção, persistência, segurança 
 | PERF-09 | `tests/test-500.js` | POST 500 **simulado** e corpo previsto |
 | PERF-10 | Relatórios por cenário | `k6-test-consulta.json`, `k6-test-sucesso.json`, `k6-test-404.json`, `k6-test-500.json` |
 
-Os quatro cenários de contrato usam 2 VUs/8 iterações e `checks > 99%`. O cenário separado `tests/live.js` continua com 10 VUs/5 s e limites de latência. **Não** aplicar `http_req_failed < 1%` aos testes que **exigem** códigos 404/500; esses retornos são propositalmente simulados. Nenhum desses scripts representa desempenho de uma API produtiva.
+Os quatro cenários de contrato usam 2 VUs/8 iterações e `checks > 99%`. O cenário `tests/live.js` usa 10 VUs/5 s e limites de latência. Nos cenários 404 e 500, o k6 marca o status simulado como esperado e aplica `http_req_failed < 1%` para detectar respostas inesperadas e falhas de transporte.

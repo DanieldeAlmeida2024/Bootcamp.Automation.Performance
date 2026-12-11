@@ -31,6 +31,7 @@ jobs:
           BASE_URL: http://127.0.0.1:8080
         run: k6 run --summary-export=k6-summary.json tests/live.js
       - name: Exercitar contratos GET, POST 201, POST 404 e POST 500 (intencionais)
+        shell: bash
         env:
           BASE_URL: http://127.0.0.1:8080
         run: |
@@ -38,15 +39,6 @@ jobs:
             echo "::group::k6 ${teste}"
             k6 run --summary-export="k6-${teste}.json" "tests/${teste}.js"
             echo "::endgroup::"
-          done
-      - name: Executar contratos k6 de GET e POST com respostas simuladas
-        env:
-          BASE_URL: http://127.0.0.1:8080
-        run: |
-          set -euo pipefail
-          for script in test-consulta test-sucesso test-404 test-500; do
-            echo "Executando cenário $script"
-            k6 run --summary-export="k6-${script}.json" "tests/${script}.js"
           done
       - uses: actions/upload-artifact@v4
         if: always()

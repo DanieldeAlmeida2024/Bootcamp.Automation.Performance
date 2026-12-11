@@ -1,5 +1,10 @@
 # Histórico de mudanças — Performance WireMock/k6
 
+## PERF 1.2.1 — uma execução por cenário k6 (11/12/2026)
+
+- Remove a segunda execução dos quatro contratos k6, que sobrescrevia o primeiro resumo de cada cenário.
+- O workflow gera cinco resumos JSON no artifact `k6-wiremock-summary`, com o ensaio curto separado dos quatro contratos. Os scripts e seus critérios de aprovação permanecem os mesmos.
+
 ## PERF 1.2.0 — contratos completos no CI (14/11/2026)
 
 - Workflow `k6-carga-local.yml` agora executa todos os cinco scripts k6: `live`, `test-consulta`, `test-sucesso`, `test-404` e `test-500`.

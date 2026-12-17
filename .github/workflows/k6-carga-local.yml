@@ -18,6 +18,8 @@ jobs:
       - uses: grafana/setup-k6-action@v1
         with:
           k6-version: '1.8.0'
+      - name: Verificar o comportamento dos checks com catálogo inválido
+        run: python -m unittest discover -s tests -p test_catalogo_k6.py -v
       - name: Iniciar WireMock local para ensaio
         run: |
           java -jar wiremock-standalone-3.9.1.jar --port 8080 \

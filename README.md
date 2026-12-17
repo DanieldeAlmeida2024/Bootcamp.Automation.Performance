@@ -37,6 +37,8 @@ O workflow [k6-carga-local.yml](.github/workflows/k6-carga-local.yml) instala k6
 
 **Essa medição é apenas do WireMock no runner do GitHub**, não um benchmark de API real.
 
+Os cenários GET exigem um array JSON de cinco veículos. O workflow também verifica que os checks registram falha para um objeto com `length: 5` e para JSON malformado, mesmo quando o servidor devolve HTTP 200.
+
 ## Cenários k6
 
 Instale `k6` na sua máquina e mantenha o WireMock ativo. Então execute:

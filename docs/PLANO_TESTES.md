@@ -53,5 +53,8 @@ Não mede capacidade real sob carga, SLA, produção, persistência, segurança 
 | PERF-08 | `tests/test-404.js` | POST 404 **simulado** e corpo previsto |
 | PERF-09 | `tests/test-500.js` | POST 500 **simulado** e corpo previsto |
 | PERF-10 | Relatórios por cenário | `k6-test-consulta.json`, `k6-test-sucesso.json`, `k6-test-404.json`, `k6-test-500.json` |
+| PERF-11 | GET 200 com objeto `{"length":5}` ou JSON malformado | O status HTTP passa e o check do catálogo falha no resumo do k6 |
 
 Os quatro cenários de contrato usam 2 VUs/8 iterações e `checks > 99%`. O cenário `tests/live.js` usa 10 VUs/5 s e limites de latência. Nos cenários 404 e 500, o k6 marca o status simulado como esperado e aplica `http_req_failed < 1%` para detectar respostas inesperadas e falhas de transporte.
+
+Para executar PERF-11, coloque `k6` no PATH e rode `python -m unittest discover -s tests -p test_catalogo_k6.py -v`. As respostas de regressão vêm de um servidor HTTP descartável em loopback.

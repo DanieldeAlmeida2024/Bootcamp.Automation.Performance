@@ -1,5 +1,10 @@
 # Histórico de mudanças — Performance WireMock/k6
 
+## PERF 1.2.2 — checagem do catálogo JSON (17/12/2026)
+
+- A carga curta e o contrato GET exigem um array de cinco veículos. No contrato GET, a ordem do primeiro e do último veículo continua verificada.
+- PERF-11 verifica no k6 que JSON malformado e um objeto com `length: 5` reprovam o check do catálogo mesmo com HTTP 200. As falhas ficam no resumo de checagens.
+
 ## PERF 1.2.1 — uma execução por cenário k6 (11/12/2026)
 
 - Remove a segunda execução dos quatro contratos k6, que sobrescrevia o primeiro resumo de cada cenário.

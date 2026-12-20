@@ -10,11 +10,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: '17'
+          problem-matcher: true
       - uses: grafana/setup-k6-action@v1
         with:
           k6-version: '1.8.0'
@@ -42,7 +43,7 @@ jobs:
             k6 run --summary-export="k6-${teste}.json" "tests/${teste}.js"
             echo "::endgroup::"
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6.0.0
         if: always()
         with:
           name: k6-wiremock-summary

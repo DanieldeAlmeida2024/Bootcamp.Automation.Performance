@@ -1,5 +1,9 @@
 # Histórico de mudanças — Performance WireMock/k6
 
+## Runtime das ações do CI · 20/12/2026
+
+Checkout 7.0.1, setup-java 6.3.0, setup-python 6.3.0 e upload-artifact 6.0.0 usam Node.js 24. Os workflows mantêm Java 17 nas duas suítes, Python 3.12 no contrato HTTP e k6 1.8.0 na carga curta. O artefato `k6-wiremock-summary` reúne os cinco resumos JSON.
+
 ## PERF 1.2.2 — checagem do catálogo JSON (17/12/2026)
 
 - A carga curta e o contrato GET exigem um array de cinco veículos. No contrato GET, a ordem do primeiro e do último veículo continua verificada.
